@@ -2,11 +2,7 @@ import MoviePoster from '../../components/movie/MoviePoster';
 import Icon from '../../components/ui/Icon';
 import { TIER_IDS } from '../../utils/tierList';
 
-/**
- * A draggable poster. The corner menu is the keyboard/touch alternative to dragging: a native select
- * (works with screen readers and mobile pickers) laid invisibly over a "more" icon.
- * `location` is 'pool' or a tier id. `onAction(movie, value)` gets a tier id, 'pool' or 'remove'.
- */
+
 export default function TierMovie({ movie, location, dragging, onDragStart, onDragEnd, onAction, className = '' }) {
   return (
     <div

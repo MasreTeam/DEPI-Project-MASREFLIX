@@ -6,7 +6,7 @@ import { useWatchlist } from '../../context/WatchlistContext';
 import { releaseYear } from '../../utils/format';
 
 /** The only poster card in the app. The card opens details; the save button never navigates. */
-export default function MovieCard({ movie, className = '', showTierAction = false, badge }) {
+export default function MovieCard({ movie, className = '', showTierAction = false}) {
   const { isInWatchlist, toggleWatchlist } = useWatchlist();
   const { hasMovie: inTierList, addCandidate } = useTierList();
   const saved = isInWatchlist(movie.id);
@@ -19,11 +19,11 @@ export default function MovieCard({ movie, className = '', showTierAction = fals
     <article className={`group relative ${className}`}>
       <Link to={`/movie/${movie.id}`} className="block rounded-lg">
         <MoviePoster src={movie.posterPath} title={movie.title} className="transition-transform duration-300 group-hover:scale-[1.02]" />
-        {badge && (
+        {/* {badge && (
           <span className="absolute left-2 top-2 rounded bg-primary px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-on-primary">
             {badge}
           </span>
-        )}
+        )} */}
         <h3 title={movie.title} className="mt-3 truncate text-sm font-semibold">{movie.title}</h3>
         <div className="mt-1 flex items-center justify-between gap-2 text-xs text-muted">
           <p className="truncate">{meta}</p>

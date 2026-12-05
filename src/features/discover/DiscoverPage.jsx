@@ -106,7 +106,8 @@ export default function DiscoverPage() {
   } else {
     body = (
       <div className={GRID}>
-        {data.results.map((item) => (type === 'collections' ? <CollectionCard key={item.id} collection={item} /> : <MovieCard key={item.id} movie={item} showTierAction={fromTier} />))}
+        {data.results.map((item) => (type === 'collections' ? <CollectionCard key={item.id} collection={item} />
+         : <MovieCard key={item.id} movie={item}  showTierAction={fromTier} />))}
       </div>
     );
   }

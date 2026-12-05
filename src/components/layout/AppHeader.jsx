@@ -16,7 +16,7 @@ export default function AppHeader() {
 
   const openSearch = () => {
   if (pathname === '/discover') document.getElementById('discover-search')?.focus();
-  else navigate('/discover', { state: { focusSearch: true } });
+  else navigate('/discover');
 };
 
   const signOut = () => {

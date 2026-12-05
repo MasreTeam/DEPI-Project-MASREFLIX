@@ -73,7 +73,7 @@ export default function WatchlistPage() {
               />
             ) : (
               <ul className={GRID}>
-                {visible.map((movie) => <li key={movie.id}><MovieCard movie={movie} /></li>)}
+                {visible.map((movie) => <li key={movie.id}><MovieCard movie={movie}/></li>)}
                 <li>
                   <Link to="/discover" className="flex aspect-[2/3] flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-primary/50 p-4 text-center text-xs font-semibold uppercase tracking-[0.12em] text-primary transition-colors hover:border-primary hover:bg-primary/5">
                     <Icon name="plus" className="h-6 w-6" />
