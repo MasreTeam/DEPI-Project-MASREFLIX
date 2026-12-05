@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import Icon from '../ui/Icon';
 import IconButton from '../ui/IconButton';
 import MobileNavigation from './MobileNavigation';

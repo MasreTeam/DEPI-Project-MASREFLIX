@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router';
 import Icon from '../ui/Icon';
 import { NAV_LINKS } from './navLinks';
 import { useAuth } from '../../context/AuthContext';

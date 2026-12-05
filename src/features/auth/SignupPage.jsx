@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import PageContainer from '../../components/layout/PageContainer';
 import PosterCollage from '../../components/support/PosterCollage';
 import Button from '../../components/ui/Button';

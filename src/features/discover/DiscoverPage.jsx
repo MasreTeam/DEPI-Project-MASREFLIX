@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router';
 import PageContainer from '../../components/layout/PageContainer';
 import CollectionCard from '../../components/movie/CollectionCard';
 import MovieCard from '../../components/movie/MovieCard';

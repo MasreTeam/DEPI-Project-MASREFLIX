@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router';
 import PageContainer from '../../components/layout/PageContainer';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';

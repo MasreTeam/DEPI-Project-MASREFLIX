@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
 import { submitSupportRequest } from '../../services/supportService';

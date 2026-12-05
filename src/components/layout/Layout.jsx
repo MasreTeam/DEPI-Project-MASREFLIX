@@ -1,4 +1,4 @@
-import { Outlet, ScrollRestoration } from 'react-router-dom';
+import { Outlet, ScrollRestoration } from 'react-router';
 import AppHeader from './AppHeader';
 import AppFooter from './AppFooter';
 import DemoDataBanner from './DemoDataBanner';

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import PageContainer from '../../components/layout/PageContainer';
 import MovieCard from '../../components/movie/MovieCard';
 import Button from '../../components/ui/Button';

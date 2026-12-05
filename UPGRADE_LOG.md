@@ -145,3 +145,62 @@ Notes:
 
 Status: complete.
 
+---
+
+## Stage 4 — react-router 8.5.3 (2026-12-05)
+
+Commands:
+
+```
+npm.cmd i react-router@^8.5.3
+npm.cmd rm react-router-dom
+```
+
+Import migration (19 files):
+- `src/app/App.jsx` → `import { RouterProvider } from 'react-router/dom';`
+- 18 other files → `from 'react-router'` (mechanical replace).
+- `react-router-dom` removed from `package.json` and the lockfile.
+
+Files touched:
+```
+src/app/App.jsx
+src/app/router.jsx
+src/components/layout/{AppFooter,AppHeader,AuthLayout,Layout,MobileNavigation}.jsx
+src/components/movie/{CollectionCard,MovieCard,MovieDetailsView}.jsx
+src/features/NotFoundPage.jsx
+src/features/auth/{LoginPage,SignupPage}.jsx
+src/features/discover/DiscoverPage.jsx
+src/features/home/HeroBanner.jsx
+src/features/movie-details/MovieDetailsPage.jsx
+src/features/support/SupportForm.jsx
+src/features/tier-list/CandidatePanel.jsx
+src/features/watchlist/WatchlistPage.jsx
+```
+
+Build (pass):
+
+```
+vite v8.4.1 building client environment for production...
+✓ 235 modules transformed.
+dist/assets/index-DaQ2hZHK.css 30.25 kB │ gzip:   6.59 kB
+dist/assets/index-BcHDraIP.js 471.59 kB │ gzip: 149.56 kB
+✓ built in 1.24s
+```
+
+Preview smoke test (pass):
+
+```
+/masreflix/           → 200 (958 bytes)
+/masreflix/discover   → 200 (958 bytes)
+/masreflix/movie/123  → 200 (958 bytes)
+```
+
+Notes:
+- `react-router-dom@7.18.7` is literally `export { RouterProvider } from 'react-router/dom'; export * from 'react-router';` — hence the split import above. Using `react-router` for `RouterProvider` would drop the DOM-specific provider.
+- Verified APIs present in v8: `createBrowserRouter` + `basename`, `RouterProvider`, `Link`, `NavLink`, `Outlet`, `ScrollRestoration` (`getKey`), `useLocation`, `useNavigate`, `useParams`, `useSearchParams`.
+- Peers satisfied: Node 24.19.0 ≥ 22.22.0; React 19.3.1 ≥ 19.2.7.
+- Vulnerabilities: 3 → 1 moderate after removing the v6 router chain.
+- Manual verification: nav links, NavLink active state, 404 route, scroll restoration, discover query-string filters.
+
+Status: complete.
+

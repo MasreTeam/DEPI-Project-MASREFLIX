@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import Icon from '../ui/Icon';
 import MoviePoster from './MoviePoster';
 import { useTierList } from '../../context/TierListContext';

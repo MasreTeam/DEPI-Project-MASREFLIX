@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import PageContainer from '../../components/layout/PageContainer';
 import MoviePoster from '../../components/movie/MoviePoster';
 import TrailerModal from '../../components/movie/TrailerModal';

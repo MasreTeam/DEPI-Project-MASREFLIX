@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router';
 import PageContainer from '../../components/layout/PageContainer';
 import MovieDetailsView from '../../components/movie/MovieDetailsView';
 import Button from '../../components/ui/Button';
