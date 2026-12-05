@@ -99,6 +99,49 @@ Code changes: none. `vite.config.js` untouched (`react()` plugin + `base: '/masr
 Notes:
 - Vite 8 uses Rolldown: build time 2.57s → 1.43s; module count 171 → 155.
 - npm printed EPERM cleanup warnings for stale `@esbuild` / `@rollup` binaries (locked by the OS). The install itself completed successfully and the build is green.
-- Vulnerabilities: 5 → 3 (2 moderate, 1 high).
+Status: complete.
+
+---
+
+## Stage 3 — React 19.3.1 (2026-12-05)
+
+Command:
+
+```
+npm.cmd i react@^19.3.1 react-dom@^19.3.1
+```
+
+Final installed tree (`npm.cmd ls react react-dom react-router-dom`):
+
+```
+├─┬ react-dom@19.3.1
+│ └── react@19.3.1 deduped
+├─┬ react-router-dom@6.30.6
+│ ├── react-dom@19.3.1 deduped
+│ ├─┬ react-router@6.30.6
+│ │ └── react@19.3.1 deduped
+│ └── react@19.3.1 deduped
+└── react@19.3.1
+```
+
+Build (pass):
+
+```
+vite v8.4.1 building client environment for production...
+✓ 156 modules transformed.
+dist/assets/index-DaQ2hZHK.css 30.25 kB │ gzip:   6.59 kB
+dist/assets/index-DZzVBV6l.js 438.76 kB │ gzip: 139.10 kB
+✓ built in 1.24s
+```
+
+Code changes: none.
+
+Notes:
+- npm printed a transient `ERESOLVE overriding peer dependency` warning while resolving against the outgoing `react-dom@18.3.1`; the final tree is clean (`react`/`react-dom` 19.3.1 deduped). `react-router-dom@6.30.6` accepts `react-dom >=16.8`.
+- Bundle grew 359.73 → 438.76 kB (+22%), gzip 116.36 → 139.10 kB. This is the React 19 production runtime, which is larger than 18.3 — expected, not a regression in the app code.
+- `useId` (used by `Input`/`PasswordInput`) changed its generated prefix format in React 19. IDs are only used as `id`/`htmlFor` values, never as CSS selectors — safe.
+- Runtime verification is manual (no headless browser in this environment): theme toggle, login/signup/support forms, modal, carousel, tier drag-and-drop, watchlist.
+- Vulnerabilities: unchanged at 3 (2 moderate, 1 high).
 
 Status: complete.
+
