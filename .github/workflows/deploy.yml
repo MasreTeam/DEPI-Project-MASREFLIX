@@ -36,7 +36,7 @@ jobs:
           VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
 
       # GitHub Pages serves 404.html for unknown paths. Reusing the SPA shell
-      # lets the client router handle deep links like /masreflix/discover.
+      # lets the client router handle deep links like /DEPI-Project-MASREFLIX/discover.
       - name: Add SPA fallback
         run: cp dist/index.html dist/404.html
 
