@@ -65,3 +65,40 @@ Notes:
 - npm reports `5 vulnerabilities (3 moderate, 2 high)` in the current tree. These come from the old Vite 5 / Tailwind 3 toolchain and are expected to be addressed by stages 2 and 5; re-check with `npm audit` at the end.
 
 Status: complete.
+
+---
+
+## Stage 2 — Vite 8.4.1 + @vitejs/plugin-react 6.3.1 (2026-12-05)
+
+Command (installed together — plugin-react 6 peer-requires `vite ^8`):
+
+```
+npm.cmd i -D vite@^8.4.1 @vitejs/plugin-react@^6.3.1
+```
+
+Result: `added 8 packages, removed 38 packages, changed 5 packages, audited 124 packages`.
+Build (pass):
+
+```
+vite v8.4.1 building client environment for production...
+✓ 155 modules transformed.
+dist/index.html                 0.95 kB │ gzip:   0.53 kB
+dist/assets/index-DaQ2hZHK.css 30.25 kB │ gzip:   6.59 kB
+dist/assets/index-giSPakzh.js 359.73 kB │ gzip: 116.36 kB
+✓ built in 1.43s
+```
+
+Preview smoke test (pass):
+
+```
+GET http://localhost:4173/masreflix/ → 200, 958 bytes
+```
+
+Code changes: none. `vite.config.js` untouched (`react()` plugin + `base: '/masreflix/'` are v8-compatible).
+
+Notes:
+- Vite 8 uses Rolldown: build time 2.57s → 1.43s; module count 171 → 155.
+- npm printed EPERM cleanup warnings for stale `@esbuild` / `@rollup` binaries (locked by the OS). The install itself completed successfully and the build is green.
+- Vulnerabilities: 5 → 3 (2 moderate, 1 high).
+
+Status: complete.
