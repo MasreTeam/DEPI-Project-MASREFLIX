@@ -4,6 +4,7 @@ export const STORAGE_KEYS = {
   watchlist: 'masreflix.watchlist.v1',
   tierList: 'masreflix.tierList.v1',
   session: 'masreflix.session.v1',
+  token: 'masreflix.token.v1',
 };
 
 const createStore = (area) => {

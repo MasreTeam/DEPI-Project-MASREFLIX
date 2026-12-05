@@ -10,7 +10,7 @@ import { useTheme } from '../../context/ThemeContext';
 export default function AppHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { theme, toggleTheme } = useTheme();
-  const { user, logout } = useAuth();
+  const { user, isLocalSession, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
 
@@ -72,6 +72,14 @@ export default function AppHeader() {
                   {user.name.charAt(0).toUpperCase()}
                 </span>
                 <span className="max-w-[7rem] truncate text-xs font-semibold">{user.name}</span>
+                {isLocalSession && (
+                  <span
+                    title="Saved on this device only"
+                    className="rounded bg-primary/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary"
+                  >
+                    Local
+                  </span>
+                )}
               </span>
               <IconButton label="Sign out" onClick={signOut}><Icon name="logOut" /></IconButton>
             </>

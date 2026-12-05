@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import PageContainer from '../../components/layout/PageContainer';
 import Button from '../../components/ui/Button';
 import Input from '../../components/ui/Input';
@@ -11,15 +11,23 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export default function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
-  const [values, setValues] = useState({ email: '', password: '', remember: true });
+  const location = useLocation();
+  const [values, setValues] = useState({
+    email: location.state?.email ?? '',
+    password: '',
+    remember: true,
+  });
   const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const setField = (field, value) => {
     setValues((v) => ({ ...v, [field]: value }));
     setErrors((e) => ({ ...e, [field]: undefined }));
+    setFormError(null);
   };
 
-  const submit = (event) => {
+  const submit = async (event) => {
     event.preventDefault();
     const next = {};
     if (!values.email.trim()) next.email = 'Enter your email address.';
@@ -27,9 +35,18 @@ export default function LoginPage() {
     if (!values.password) next.password = 'Enter your password.';
     setErrors(next);
     if (Object.keys(next).length > 0) return;
-    // Demo only: the password is checked for presence, never stored or sent.
-    login({ email: values.email.trim(), remember: values.remember });
-    navigate('/', { replace: true });
+
+    setSubmitting(true);
+    setFormError(null);
+    const result = await login({
+      email: values.email.trim(),
+      password: values.password,
+      remember: values.remember,
+    });
+    setSubmitting(false);
+
+    if (result.ok) navigate('/', { replace: true });
+    else setFormError(result.message);
   };
 
   return (
@@ -73,7 +90,15 @@ export default function LoginPage() {
               </Link>
             </div>
 
-            <Button type="submit" size="lg" className="w-full">Log in</Button>
+            {formError && (
+              <p role="alert" className="rounded-md border border-danger/40 bg-danger/10 px-3 py-2 text-xs text-danger">
+                {formError}
+              </p>
+            )}
+
+            <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+              {submitting ? 'Signing in…' : 'Log in'}
+            </Button>
           </form>
 
           <p className="mt-6 text-center text-sm text-muted">
@@ -83,7 +108,7 @@ export default function LoginPage() {
         </div>
 
         <p className="mt-4 text-center text-xs leading-relaxed text-muted">
-          Demo sign-in: your password is never stored or sent anywhere.
+          Your account is stored securely on our server. “Remember me” keeps you signed in on this device for up to 24 hours.
         </p>
       </div>
     </PageContainer>

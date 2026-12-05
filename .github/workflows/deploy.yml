@@ -32,6 +32,8 @@ jobs:
         env:
           # Injected at build time. Ships in the client bundle (see README).
           VITE_TMDB_API_KEY: ${{ secrets.VITE_TMDB_API_KEY }}
+          # Origin of the Express API (auth calls).
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
 
       # GitHub Pages serves 404.html for unknown paths. Reusing the SPA shell
       # lets the client router handle deep links like /masreflix/discover.

@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration } from 'react-router';
 import AppHeader from './AppHeader';
 import AppFooter from './AppFooter';
+import AuthSessionBanner from './AuthSessionBanner';
 import DemoDataBanner from './DemoDataBanner';
 
 export default function Layout() {
@@ -10,6 +11,7 @@ export default function Layout() {
         Skip to content
       </a>
       <DemoDataBanner />
+      <AuthSessionBanner />
       <AppHeader />
       <main id="main" className="flex-1">
         <Outlet />

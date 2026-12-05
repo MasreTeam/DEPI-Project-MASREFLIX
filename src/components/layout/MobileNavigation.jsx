@@ -4,7 +4,7 @@ import { NAV_LINKS } from './navLinks';
 import { useAuth } from '../../context/AuthContext';
 
 export default function MobileNavigation({ open, onNavigate }) {
-  const { user, logout } = useAuth();
+  const { user, isLocalSession, logout } = useAuth();
   const navigate = useNavigate();
   if (!open) return null;
 
@@ -41,7 +41,7 @@ export default function MobileNavigation({ open, onNavigate }) {
               className="flex w-full items-center gap-2 rounded-md px-2 py-3 text-left text-sm font-semibold uppercase tracking-[0.16em] text-ink transition-colors hover:bg-raised"
             >
               <Icon name="logOut" className="h-4 w-4" />
-              Sign out ({user.name})
+              Sign out ({user.name}){isLocalSession ? ' · Local' : ''}
             </button>
           ) : (
             <NavLink
