@@ -295,4 +295,46 @@ Preview smoke test (pass): `/masreflix/`, `/masreflix/discover`, `/masreflix/tie
 
 Status: complete.
 
+---
+
+## Final verification (2026-12-05)
+
+Dev server:
+
+```
+GET http://localhost:5173/masreflix/ → 200 (1141 bytes)
+```
+
+Final installed tree:
+
+```
+@tailwindcss/vite@4.3.5
+@vitejs/plugin-react@6.3.1
+axios@1.22.0
+react@19.3.1
+react-dom@19.3.1
+react-router@8.5.3
+tailwindcss@4.3.5
+vite@8.4.1
+```
+
+`npm audit`: `found 0 vulnerabilities`.
+
+CI note: `.github/workflows/deploy.yml` uses `node-version: 22`, which resolves to the latest 22.x (>= 22.22.0) and satisfies react-router 8's `engines.node >= 22.22.0`. No workflow change required.
+
+Commit history:
+
+```
+24d976a chore: migrate to tailwind css v4 (css-native)
+5a400e4 chore: migrate to react-router v8
+14c3d3c chore: bump react and react-dom to 19.3.1
+1b6d61c chore: bump vite to 8 and plugin-react to 6
+5970e1b chore: bump axios to 1.22.0
+2a9ece4 docs: record upgrade baseline (stage 0)
+c67a372 wip: pre-upgrade working tree (user edits)
+```
+
+Open item: manual visual pass in a browser (both themes). `.vscode/` remains untracked and untouched.
+
+
 
