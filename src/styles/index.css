@@ -1,6 +1,7 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss' source(none);
+
+@source '../../index.html';
+@source '../';
 
 /* Design tokens. Values are RGB triplets so Tailwind opacity modifiers work.
    Dark is the Figma design (near-black plum + gold); light is a derived counterpart. */
@@ -44,12 +45,49 @@
   --c-tier-d: 53 39 63;
 }
 
+/* Tailwind v4 theme tokens. Colors are declared as full colors
+   (rgb(var(--c-*))) so alpha modifiers like bg-primary/30 compile through
+   color-mix(). `inline` keeps the generated utilities pointing at the live
+   --c-* variables, so `.dark` on <html> still switches the whole theme. */
+@theme inline {
+  --color-bg: rgb(var(--c-bg));
+  --color-surface: rgb(var(--c-surface));
+  --color-raised: rgb(var(--c-raised));
+  --color-field: rgb(var(--c-field));
+  --color-line: rgb(var(--c-border));
+  --color-ink: rgb(var(--c-text));
+  --color-muted: rgb(var(--c-muted));
+  --color-primary: rgb(var(--c-primary));
+  --color-primary-hover: rgb(var(--c-primary-hover));
+  --color-on-primary: rgb(var(--c-on-primary));
+  --color-success: rgb(var(--c-success));
+  --color-danger: rgb(var(--c-danger));
+  --color-tier-s: rgb(var(--c-tier-s));
+  --color-tier-a: rgb(var(--c-tier-a));
+  --color-tier-b: rgb(var(--c-tier-b));
+  --color-tier-c: rgb(var(--c-tier-c));
+  --color-tier-d: rgb(var(--c-tier-d));
+
+  --font-sans: Manrope, Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bebas Neue", Oswald, Impact, ui-sans-serif, sans-serif;
+  --tracking-display: 0.015em;
+
+  /* --container-* backs max-w-* in v4: generates max-w-page */
+  --container-page: 1440px;
+
+  --shadow-lift: 0 18px 40px -18px rgb(0 0 0 / 0.65);
+  --shadow-glow: 0 0 0 1px rgb(var(--c-primary) / 0.35), 0 12px 30px -12px rgb(var(--c-primary) / 0.35);
+}
+
 @layer base {
   html { color-scheme: light; }
   html.dark { color-scheme: dark; }
   body { @apply bg-bg font-sans text-ink antialiased; overflow-x: clip; }
   ::selection { @apply bg-primary/30 text-ink; }
-  :focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-bg; }
+  :focus-visible { @apply outline-hidden ring-2 ring-primary ring-offset-2 ring-offset-bg; }
+  /* v4 preflight gives buttons `cursor: default`; keep the v3 pointer behavior. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) { cursor: pointer; }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
       animation-duration: 0.01ms !important;

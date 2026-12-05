@@ -79,8 +79,8 @@ export default function HeroBanner({ movies, index, onSelect }) {
   return (
     <section aria-label="Featured movie" className="relative -mt-16 overflow-hidden bg-surface lg:-mt-20">
       {backdrop && <img key={movie.id} src={backdrop} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />}
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-bg via-bg/80 to-bg/10" />
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/10 to-bg/40" />
+      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-bg via-bg/80 to-bg/10" />
+      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-bg via-bg/10 to-bg/40" />
 
       <div className="relative flex min-h-[600px] flex-col justify-end pb-6 pt-28 lg:min-h-[720px] lg:pt-32">
         <PageContainer className="mb-8">

@@ -156,7 +156,7 @@ export default function DiscoverPage() {
                   onClick={() => type !== t.id && update({ type: t.id === 'movies' ? null : t.id, page: null }, { replace: false })}
                   className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] transition-colors ${type === t.id ? 'text-ink' : 'text-muted hover:text-ink'}`}
                 >
-                  <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-sm transition-colors ${type === t.id ? 'bg-primary' : 'border border-line'}`} />
+                  <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-xs transition-colors ${type === t.id ? 'bg-primary' : 'border border-line'}`} />
                   {t.label}
                 </button>
               ))}

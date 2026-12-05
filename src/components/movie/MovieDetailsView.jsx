@@ -21,7 +21,7 @@ export default function MovieDetailsView({ movie, onBack }) {
   return (
     <section className="relative -mt-16 overflow-hidden">
       {movie.backdropPath && <img src={movie.backdropPath} alt="" className="absolute inset-0 h-full w-full object-cover opacity-40" />}
-      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-bg via-bg/80 to-bg/30" />
+      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-bg via-bg/80 to-bg/30" />
 
       <PageContainer className="relative pb-16 pt-24 sm:pt-28">
         <Button variant="secondary" onClick={onBack} className="mb-8 px-3 py-2">

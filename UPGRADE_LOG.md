@@ -204,3 +204,95 @@ Notes:
 
 Status: complete.
 
+---
+
+## Stage 5 — Tailwind CSS 4.3.5, full CSS-native migration (2026-12-05)
+
+Commands:
+
+```
+npm.cmd i -D tailwindcss@^4.3.5 @tailwindcss/vite@^4.3.5
+npm.cmd rm autoprefixer postcss
+Remove-Item tailwind.config.js, postcss.config.js
+```
+
+Result: `0 vulnerabilities` in the final tree.
+
+### Config changes
+
+`vite.config.js` — added the v4 Vite plugin:
+
+```js
+import tailwindcss from '@tailwindcss/vite';
+plugins: [react(), tailwindcss()],
+```
+
+`src/styles/index.css`:
+- `@tailwind base/components/utilities` → `@import 'tailwindcss' source(none);`
+- Added explicit sources matching the old content globs:
+  ```css
+  @source '../../index.html';
+  @source '../';
+  ```
+- Added `@theme inline` with all 17 color tokens (`rgb(var(--c-*))`), both font stacks, `--tracking-display`, `--container-page: 1440px`, `--shadow-lift`, `--shadow-glow`.
+- `:focus-visible` rule: `outline-none` → `outline-hidden`.
+- Added v4 preflight compatibility rule:
+  ```css
+  button:not(:disabled),
+  [role="button"]:not(:disabled) { cursor: pointer; }
+  ```
+- Kept `:root` / `.dark` RGB-triplet tokens and `.no-scrollbar` untouched.
+
+### Utility renames
+
+| File | Before | After |
+|---|---|---|
+| `src/features/home/HeroBanner.jsx` (2) | `bg-gradient-to-r`, `bg-gradient-to-t` | `bg-linear-to-r`, `bg-linear-to-t` |
+| `src/components/movie/MovieDetailsView.jsx` | `bg-gradient-to-t` | `bg-linear-to-t` |
+| `src/components/ui/Modal.jsx` | `backdrop-blur-sm` | `backdrop-blur-xs` |
+| `src/features/discover/DiscoverPage.jsx` | `rounded-sm` | `rounded-xs` |
+
+Kept as-is (verified valid in v4): `ring-inset`, `ring-offset-2 ring-offset-bg`, `shadow-2xl`, bare `backdrop-blur`, `ring-1`/`ring-2`.
+
+### Build (pass)
+
+```
+vite v8.4.1 building client environment for production...
+✓ 235 modules transformed.
+dist/index.html                 0.95 kB │ gzip:   0.53 kB
+dist/assets/index-CldQ3gRD.css 44.06 kB │ gzip:   8.28 kB
+dist/assets/index-Di-B8H76.js 471.59 kB │ gzip: 149.56 kB
+✓ built in 418ms
+```
+
+### Compiled-output verification (pass)
+
+Checked directly in `dist/assets/index-*.css`:
+
+- `.max-w-page` → `max-width: 1440px`
+- `.font-display` → `Bebas Neue, Oswald, Impact, ...`
+- `.tracking-display` → `letter-spacing: .015em`
+- `.shadow-lift` → `0 18px 40px -18px #000000a6`
+- `.bg-tier-s/a/b/c/d` → `rgb(var(--c-tier-*))`
+- `.ring-inset` → `--tw-ring-inset: inset`
+- `.bg-linear-to-t`, `.backdrop-blur-xs`, `.rounded-xs` present
+- Alpha modifiers compile via `color-mix`: `.bg-bg/85`, `.border-primary/20`, `.text-ink/85`, `::selection` (`bg-primary/30`) — 60 `color-mix` occurrences
+- `:focus-visible` → `--tw-ring-color: rgb(var(--c-primary))`, `--tw-ring-offset-width: 2px`, `--tw-ring-offset-color: rgb(var(--c-bg))`, `outline-style: none` + forced-colors fallback
+- `button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer }`
+- `space-y-4` uses `:where(... > :not(:last-child))` (v4 selector)
+- All 39 bare `border` usages in JSX are paired with an explicit color class — no reliance on the old default border color
+
+Preview smoke test (pass): `/masreflix/`, `/masreflix/discover`, `/masreflix/tier-list` → 200; CSS asset → 200 (44,062 bytes).
+
+### Notes
+
+- With `@theme inline`, `--color-*` variables are not emitted; utilities carry `rgb(var(--c-*))` directly. No hand-written CSS references `var(--color-*)`, so this is safe and keeps theme switching working (`.dark` on `<html>`).
+- `--shadow-glow` is defined but not emitted because it is unused in the source; it will generate if used later.
+- CSS raw size grew 30.25 → 44.06 kB (v4 theme/`@property`/preflight), gzip only 6.59 → 8.28 kB.
+- `source(none)` + explicit `@source` keeps scanning identical to the old `content` globs and avoids pulling classes from the markdown docs at the repo root.
+- Browser floor: Safari 16.4+, Chrome 111+, Firefox 128+ (Tailwind v4.0 requirement).
+- Remaining manual check: both themes, hover/focus, gradients, modal, tier drag-over ring, touch-device hover behavior.
+
+Status: complete.
+
+
